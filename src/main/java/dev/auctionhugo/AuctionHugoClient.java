@@ -3,6 +3,7 @@ package dev.auctionhugo;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.auctionhugo.auction.Auction;
 import dev.auctionhugo.config.AuctionConfig;
+import dev.auctionhugo.gui.AuctionHud;
 import dev.auctionhugo.gui.AuctionScreen;
 import dev.auctionhugo.lang.Language;
 import dev.auctionhugo.lang.Text;
@@ -14,6 +15,8 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -38,6 +41,8 @@ public final class AuctionHugoClient implements ClientModInitializer {
         Text.setLanguage(config.language);
         registerKey();
         registerChat();
+        HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
+                Identifier.fromNamespaceAndPath("auctionhugo", "auction"), AuctionHud::render);
         ClientTickEvents.END_CLIENT_TICK.register(this::tick);
     }
 

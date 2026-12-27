@@ -95,6 +95,11 @@ public final class Auction {
         return state == State.RUNNING ? Math.max(0, endsAt - now) : 0;
     }
 
+    /** Time left in full seconds, rounded up so that 0:00 means over. */
+    public long remainingSeconds(long now) {
+        return (remainingMillis(now) + 999) / 1000;
+    }
+
     /** Remaining time as 0..1 of the full time including extensions, for the progress bar. */
     public float progress(long now) {
         long remaining = remainingMillis(now);

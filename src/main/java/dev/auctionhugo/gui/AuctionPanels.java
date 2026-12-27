@@ -80,7 +80,7 @@ final class AuctionPanels {
         if (auction.state() == Auction.State.RUNNING) {
             long now = AuctionHugoClient.now();
             long remaining = auction.remainingMillis(now);
-            seconds = (remaining + 999) / 1000;
+            seconds = auction.remainingSeconds(now);
             progress = auction.progress(now);
             boolean sniping = remaining <= config.snipeWindowSeconds * 1000L;
             textColor = sniping ? Theme.ERROR : Theme.TEXT;
@@ -111,9 +111,11 @@ final class AuctionPanels {
         if (winner.isPresent()) {
             graphics.drawCenteredString(font, Text.WINNER.get(), center, lineY, Theme.GOLD);
             String name = winner.get().player();
-            int scale = font.width(name) * 2 <= width - 12 ? 2 : 1;
+            int scale = font.width(name) * 2 <= width - 32 ? 2 : 1;
             int nameY = lineY + (scale == 2 ? 12 : 17);
-            Theme.scaledText(graphics, font, name, center - font.width(name) * scale / 2, nameY, scale, Theme.TEXT);
+            int headX = center - (20 + font.width(name) * scale) / 2;
+            Theme.playerHead(graphics, name, headX, lineY + 12, 16);
+            Theme.scaledText(graphics, font, name, headX + 20, nameY, scale, Theme.TEXT);
             String amount = Theme.clip(font, Money.format(winner.get().total()), width - 12);
             graphics.drawCenteredString(font, amount, center, lineY + 33, Theme.GOLD);
         } else {
@@ -178,7 +180,8 @@ final class AuctionPanels {
         String total = Money.format(bid.total());
         int totalX = x + width - 5 - font.width(total);
         graphics.drawString(font, total, totalX, textY, index < 3 ? color : Theme.TEXT);
-        String name = Theme.clip(font, bid.player(), totalX - x - 30);
-        graphics.drawString(font, name, x + 24, textY, Theme.TEXT);
+        String name = Theme.clip(font, bid.player(), totalX - x - 40);
+        Theme.playerHead(graphics, bid.player(), x + 21, y + (height - 13) / 2, 12);
+        graphics.drawString(font, name, x + 37, textY, Theme.TEXT);
     }
 }

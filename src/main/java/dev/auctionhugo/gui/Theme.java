@@ -1,12 +1,17 @@
 package dev.auctionhugo.gui;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.PlayerFaceRenderer;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.multiplayer.PlayerInfo;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 
 /** Colors and shared drawing of the amethyst design. */
 public final class Theme {
@@ -65,6 +70,17 @@ public final class Theme {
         graphics.renderItem(stack, 0, 0);
         graphics.renderItemDecorations(font, stack, 0, 0);
         graphics.pose().popMatrix();
+    }
+
+    /** The head of a player. Shows a default skin until the real one is loaded or if there is none. */
+    public static void playerHead(GuiGraphics graphics, String player, int x, int y, int size) {
+        Minecraft client = Minecraft.getInstance();
+        PlayerInfo online = client.getConnection().getPlayerInfo(player);
+        // Bidders may have left the server, so their skin is then looked up by name. Minecraft caches the result.
+        PlayerSkin skin = online != null
+                ? online.getSkin()
+                : client.playerSkinRenderCache().getOrDefault(ResolvableProfile.createUnresolved(player)).playerSkin();
+        PlayerFaceRenderer.draw(graphics, skin, x, y, size);
     }
 
     /** Like the other clip, but keeps colors and styles, e.g. of custom item names. */

@@ -21,6 +21,8 @@ A client-side Fabric mod for Minecraft 1.21.11 that runs auctions on Hugo SMP. P
 | Extension | How much time is added, every time | `10`, `0:10` |
 
 - All payments of one player are added up. On equal totals, whoever got there first leads.
+- While an auction runs and the menu is closed, a small panel at the left edge shows the item, the starting bid and the time left, for example for stream viewers.
+- Player heads are loaded by name when a bidder is not online. Bedrock players may show a default skin.
 - **DE | EN** switches the language of the mod.
 - The result stays until you press **NEW AUCTION**. Closing Minecraft loses a running auction.
 - The mod never sends chat, commands or payments. Paying back the other bidders is up to you.
@@ -51,6 +53,7 @@ All paths are below `src/main/java/dev/auctionhugo`.
 | colors | `gui/Theme.java` |
 | positions and sizes in the menu | `gui/AuctionLayout.java` |
 | what the menu draws | `gui/AuctionPanels.java` |
+| the panel shown while playing | `gui/AuctionHud.java` |
 | buttons and fields of the menu | `gui/AuctionScreen.java`, `gui/widget/` |
 | a setting | `gui/Setting.java` and `config/AuctionConfig.java` |
 | the key or the chat events | `AuctionHugoClient.java` |

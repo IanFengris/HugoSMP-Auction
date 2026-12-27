@@ -96,6 +96,10 @@ public final class AuctionHugoGameTest implements FabricClientGameTest {
         shot("08-running-full-en");
         resize(1920, 1080, 2);
         shot("09-running-full-large-en");
+        context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
+        context.waitTicks(2);
+        shot("20-hud-large-en");
+        openMenu();
         resize(1281, 720, 3);
     }
 
@@ -128,16 +132,19 @@ public final class AuctionHugoGameTest implements FabricClientGameTest {
         context.waitTicks(2);
         check(auction().state() == Auction.State.RUNNING, "Enter did not start the auction");
         long before = remaining();
-        serverSays("[HugoSMP] Du hast $500.000 von Sniper erhalten.");
+        serverSays("[HugoSMP] Du hast $500.000 von Notch erhalten.");
         check(remaining() > before, "bid in the snipe window did not extend the time");
         shot("13-sniping-de");
         context.getInput().pressKey(GLFW.GLFW_KEY_ESCAPE);
         waitUntil(() -> context.computeOnClient(mc -> mc.screen == null), "menu did not close");
+        shot("18-hud-de");
         waitUntil(() -> auction().state() == Auction.State.ENDED, "auction did not end with the menu closed");
         context.waitTicks(5);
         shot("14-chat-result-de");
         openMenu();
-        check(auction().winner().orElseThrow().player().equals("Sniper"), "result was lost");
+        check(auction().winner().orElseThrow().player().equals("Notch"), "result was lost");
+        sleep(3000); // the skin is downloaded
+        shot("19-winner-head-de");
         click(Text.NEW_AUCTION.get());
     }
 

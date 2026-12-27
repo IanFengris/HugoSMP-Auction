@@ -19,6 +19,7 @@ Every piece of work is one Markdown file in this folder.
 | [004](004-client-wiring.md) | Settings, key and chat | DONE |
 | [005](005-screens.md) | Auction menu and item picker | DONE |
 | [006](006-integration.md) | Client test and documentation | DONE |
+| [007](007-hud-and-heads.md) | Starting bid on screen and player heads | DONE |
 
 ## Template
 
