@@ -75,9 +75,9 @@ public final class AuctionHugoClient implements ClientModInitializer {
         item = stack.copy();
     }
 
-    /** What bidders have to type to pay us. */
-    public static String payCommand() {
-        return "/pay " + Minecraft.getInstance().getUser().getName();
+    /** Our own name, which bidders have to pay. */
+    public static String playerName() {
+        return Minecraft.getInstance().getUser().getName();
     }
 
     /** The clock for every auction call, in milliseconds. */

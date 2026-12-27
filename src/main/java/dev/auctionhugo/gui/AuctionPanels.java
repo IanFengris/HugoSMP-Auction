@@ -39,9 +39,11 @@ final class AuctionPanels {
         Theme.box(graphics, x, layout.y() + 4, font.width(badge) + 10, 14, Theme.FIELD, color);
         graphics.drawString(font, badge, x + 5, layout.y() + 7, color);
 
-        String pay = AuctionHugoClient.payCommand();
-        int payX = layout.x() + layout.width() - 60 - font.width(pay); // left of the language switch
-        graphics.drawString(font, pay, payX, layout.y() + 7, Theme.ACCENT_HOVER);
+        String pay = "/pay " + AuctionHugoClient.playerName();
+        int payWidth = font.width(pay) + 10;
+        int payX = layout.x() + layout.width() - 58 - payWidth; // left of the language switch
+        Theme.box(graphics, payX, layout.y() + 4, payWidth, 14, Theme.ACCENT, Theme.ACCENT_HOVER);
+        graphics.drawString(font, pay, payX + 5, layout.y() + 7, Theme.TEXT);
     }
 
     static void itemCard(GuiGraphics graphics, Font font, PanelButton card, int mouseX, int mouseY) {

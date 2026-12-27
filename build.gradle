@@ -24,7 +24,7 @@ fabricApi.configureTests {
     enableGameTests = false
     enableClientGameTests = true
     modId = "auctionhugo_gametest"
-    username = "AuctionTester"
+    username = "TestSeller"
 }
 
 test {

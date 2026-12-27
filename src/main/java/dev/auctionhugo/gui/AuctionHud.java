@@ -15,7 +15,7 @@ import net.minecraft.world.item.ItemStack;
 public final class AuctionHud {
     private static final int X = 4;
     private static final int WIDTH = 136;
-    private static final int HEIGHT = 72;
+    private static final int HEIGHT = 90;
     /** Room for the chat and the hotbar below the panel. */
     private static final int CHAT_SPACE = 134;
 
@@ -42,8 +42,17 @@ public final class AuctionHud {
         graphics.drawString(font, time, X + WIDTH - 6 - font.width(time), y + 25, Theme.TEXT);
 
         String bid = Money.format(AuctionHugoClient.config().startingBid);
-        int scale = font.width(bid) * 2 <= WIDTH - 12 ? 2 : 1;
-        Theme.scaledText(graphics, font, bid, X + 6, y + (scale == 2 ? 37 : 41), scale, Theme.GOLD);
-        graphics.drawString(font, AuctionHugoClient.payCommand(), X + 6, y + 58, Theme.ACCENT_HOVER);
+        bigText(graphics, font, bid, y + 37, Theme.GOLD);
+
+        // Filled bar, so the name to pay is the first thing viewers notice.
+        graphics.fill(X + 1, y + 57, X + WIDTH - 1, y + HEIGHT - 1, Theme.ACCENT);
+        graphics.drawString(font, "/pay", X + 6, y + 60, Theme.TEXT);
+        bigText(graphics, font, AuctionHugoClient.playerName(), y + 71, Theme.TEXT);
+    }
+
+    /** Text in double size, or in normal size if it would not fit. */
+    private static void bigText(GuiGraphics graphics, Font font, String text, int y, int color) {
+        boolean fits = font.width(text) * 2 <= WIDTH - 12;
+        Theme.scaledText(graphics, font, text, X + 6, fits ? y : y + 4, fits ? 2 : 1, color);
     }
 }
