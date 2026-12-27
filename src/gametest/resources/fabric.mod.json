@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "auctionhugo_gametest",
+  "version": "1.0.0",
+  "name": "Auction Hugo Game Test",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["dev.auctionhugo.gametest.AuctionHugoGameTest"]
+  }
+}

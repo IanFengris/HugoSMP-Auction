@@ -1,0 +1,29 @@
+# Gradle and Fabric Loom
+.gradle/
+build/
+run/
+remappedSrc/
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# Third-party mod kept for reference, must not be redistributed
+reference/
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Personal Claude Code settings
+.claude/settings.local.json
