@@ -9,7 +9,7 @@ Twitch viewers see the starting bid while an auction runs, and every bidder is s
 `gui/AuctionHud.java`, `gui/Theme.java`, `gui/AuctionPanels.java`, `AuctionHugoClient.java`.
 
 ## Details
-- The panel is visible only while an auction runs and the menu is closed. It sits at the left edge, between minimap and chat, and shows item, starting bid and time left.
+- The panel is visible only while an auction runs and the menu is closed. It sits at the left edge, between minimap and chat, and shows item, starting bid, time left and `/pay <own name>`. The menu shows the pay command in its title bar.
 - Heads appear in the ranking and in the winner panel. Online players use the skin from the player list, others are looked up by name through Minecraft's own cache.
 
 ## Acceptance criteria

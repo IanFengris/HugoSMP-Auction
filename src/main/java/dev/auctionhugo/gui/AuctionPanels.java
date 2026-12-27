@@ -38,6 +38,10 @@ final class AuctionPanels {
         int x = layout.x() + 16 + font.width(title);
         Theme.box(graphics, x, layout.y() + 4, font.width(badge) + 10, 14, Theme.FIELD, color);
         graphics.drawString(font, badge, x + 5, layout.y() + 7, color);
+
+        String pay = AuctionHugoClient.payCommand();
+        int payX = layout.x() + layout.width() - 60 - font.width(pay); // left of the language switch
+        graphics.drawString(font, pay, payX, layout.y() + 7, Theme.ACCENT_HOVER);
     }
 
     static void itemCard(GuiGraphics graphics, Font font, PanelButton card, int mouseX, int mouseY) {

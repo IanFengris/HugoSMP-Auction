@@ -11,11 +11,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.world.item.ItemStack;
 
-/** Small panel at the left screen edge while an auction runs, so stream viewers see the starting bid. */
+/** Small panel at the left screen edge while an auction runs, so stream viewers see the starting bid and whom to pay. */
 public final class AuctionHud {
     private static final int X = 4;
-    private static final int WIDTH = 124;
-    private static final int HEIGHT = 58;
+    private static final int WIDTH = 136;
+    private static final int HEIGHT = 72;
     /** Room for the chat and the hotbar below the panel. */
     private static final int CHAT_SPACE = 134;
 
@@ -44,5 +44,6 @@ public final class AuctionHud {
         String bid = Money.format(AuctionHugoClient.config().startingBid);
         int scale = font.width(bid) * 2 <= WIDTH - 12 ? 2 : 1;
         Theme.scaledText(graphics, font, bid, X + 6, y + (scale == 2 ? 37 : 41), scale, Theme.GOLD);
+        graphics.drawString(font, AuctionHugoClient.payCommand(), X + 6, y + 58, Theme.ACCENT_HOVER);
     }
 }
